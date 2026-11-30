@@ -1,5 +1,6 @@
 import * as boardService from "../services/boardService.js";
 import * as invitationService from "../services/invitationService.js";
+import { emitToBoard } from "../sockets/index.js";
 import { catchAsync } from "../utils/catchAsync.js";
 
 export const listBoards = catchAsync(async (req, res) => {
@@ -54,4 +55,16 @@ export const listPendingInvitations = catchAsync(async (req, res) => {
 export const kickMember = catchAsync(async (req, res) => {
   const members = await boardService.kickMember(req.params.id, req.user.id, req.params.userId);
   res.json(members);
+});
+
+export const seedDemoData = catchAsync(async (req, res) => {
+  const result = await boardService.seedDemoData(req.params.id, req.user.id);
+  const io = req.app.get("io");
+  emitToBoard(io, req.params.id, "board:updated", { boardId: req.params.id });
+  res.status(201).json(result);
+});
+
+export const createDemoBoard = catchAsync(async (req, res) => {
+  const board = await boardService.createDemoBoard(req.user.id);
+  res.status(201).json(board);
 });

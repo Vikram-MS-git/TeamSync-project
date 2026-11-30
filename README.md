@@ -47,6 +47,12 @@ TeamSync is built around eight foundational features. The current implementation
 | 6 | **File Sharing** | **Implemented** | Upload documents (PDF, Word, Excel, text, images, archives) and attach assets to tasks (`/api/tasks/:id/attachments`) with Cloudinary storage, local disk fallback, file size/type validation, download links, and delete controls. |
 | 7 | **Conflict Resolution** | **Implemented** | Optimistic concurrency control (OCC) using strict integer versioning (`409 Conflict`), featuring an interactive conflict-resolution modal. |
 | 8 | **Offline Synchronization** | **Implemented** | Local client-side PouchDB storage (IndexedDB), offline status detection, floating dynamic status banner with manual 'Sync Now' control, background queue polling, and live change-feed reconciliation. |
+| 9 | **Multi-View Workspace (Kanban, Gantt, Calendar)** | **Implemented** | Seamless one-click view switching across interactive Kanban, Sprint Gantt Timeline (D1–D14 sprint day tracking), and Monthly Calendar deadline grid. |
+| 10 | **Live Multiplayer Collaborative Cursors** | **Implemented** | Low-latency WebSockets-driven mouse cursor tracking across team members on the board with customizable user colors, live avatar tags, and auto-idle cleanup. |
+| 11 | **TeamSync AI Sprint Copilot** | **Implemented** | AI-driven feature decomposition into actionable engineering tasks, automated sprint health score & capacity bottleneck diagnosis, and BDD Gherkin acceptance criteria generator. |
+| 12 | **Smart Deep Focus Mode (Pomodoro)** | **Implemented** | Distraction-free Pomodoro session timer (25m/5m/15m), offline native Web Audio ambient rain soundscapes, micro-goal checklist, focus logging to task, and peer focus broadcasts. |
+| 13 | **Automated Daily Standup & Sprint Reports** | **Implemented** | Instant aggregation of Done, In-Progress, and Overdue blocker tasks into Slack Markdown, Executive Email, and Retrospective formats with one-click post to Team Chat. |
+| 14 | **Live Team Reactions & Confetti Celebrations** | **Implemented** | Real-time floating emoji bursts across peer screens via WebSockets and zero-dependency physics canvas confetti upon milestone completion. |
 
 ---
 

@@ -1,5 +1,5 @@
 // frontend/src/pages/DashboardPage.jsx
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -16,6 +16,9 @@ import {
 import { useTasks } from "../context/TasksContext";
 import { useBoards } from "../context/BoardsContext";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
+import { createDemoBoard } from "../api/boards.js";
+import { syncNow } from "../db/tasksSync.js";
 import { fetchActivity } from "../api/activity.js";
 import { columnTitle } from "../utils/columns";
 import { AUTH_BG } from "../assets/cdn.js";
@@ -90,6 +93,23 @@ function DashboardPage() {
   const tasks = useTasks() || [];
   const { user } = useAuth() || {};
   const { activity, isLoading: activityLoading, error: activityError } = useActivity();
+  const [isGeneratingDemo, setIsGeneratingDemo] = useState(false);
+  const showToast = useToast();
+  const navigate = useNavigate();
+
+  async function handleCreateDemoSprint() {
+    setIsGeneratingDemo(true);
+    try {
+      const newBoard = await createDemoBoard();
+      await syncNow();
+      showToast("Demo Sprint Board created with full tasks & burndown metrics!", "success");
+      navigate(`/boards/${newBoard.id}`);
+    } catch (err) {
+      showToast(err.message || "Failed to create demo sprint", "error");
+    } finally {
+      setIsGeneratingDemo(false);
+    }
+  }
 
   const total = tasks.length;
   const counts = STATUSES.reduce((acc, status) => {
@@ -225,6 +245,22 @@ function DashboardPage() {
             </p>
           </div>
           <div className="dashv2-hero__actions">
+            <button
+              type="button"
+              className="dashv2-hero__btn"
+              onClick={handleCreateDemoSprint}
+              disabled={isGeneratingDemo}
+              style={{
+                background: "linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.3) 100%)",
+                border: "1px solid rgba(245, 158, 11, 0.5)",
+                color: "#fbbf24",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              <Sparkles size={15} />
+              <span>{isGeneratingDemo ? "Generating…" : "⚡ Load Demo Sprint"}</span>
+            </button>
             <Link to="/" className="dashv2-hero__btn dashv2-hero__btn--primary">
               <FolderKanban size={15} />
               <span>Browse Boards</span>

@@ -4,6 +4,7 @@
   "description": "TeamSync – Smart Team Collaboration and Project Management System",
   "private": true,
   "dependencies": {
-    "pouchdb-browser": "^9.0.0"
+    "pouchdb-browser": "^9.0.0",
+    "pptxgenjs": "^4.0.1"
   }
 }

@@ -26,6 +26,8 @@ import { useToast } from "../context/ToastContext";
 import { useBoards } from "../context/BoardsContext";
 import { useUsers } from "../context/UsersContext";
 import { updateMyPreferences, uploadAvatarFile, updateAvatarUrl } from "../api/users.js";
+import { createDemoBoard } from "../api/boards.js";
+import { syncNow } from "../db/tasksSync.js";
 import { AUTH_BG } from "../assets/cdn.js";
 import UserAvatar from "../components/UserAvatar.jsx";
 import ImageCropModal from "../components/ImageCropModal.jsx";
@@ -62,6 +64,21 @@ function SettingsPage() {
   const [isSavingPrefs, setIsSavingPrefs] = useState(false);
   const [timezone, setTimezone] = useState("UTC");
   const [dateFormat, setDateFormat] = useState("MMM D");
+  const [isGeneratingDemo, setIsGeneratingDemo] = useState(false);
+
+  async function handleCreateDemoSprint() {
+    setIsGeneratingDemo(true);
+    try {
+      const newBoard = await createDemoBoard();
+      await syncNow();
+      showToast("Demo Sprint Board created with full tasks & burndown metrics!", "success");
+      navigate(`/boards/${newBoard.id}`);
+    } catch (err) {
+      showToast(err.message || "Failed to create demo sprint", "error");
+    } finally {
+      setIsGeneratingDemo(false);
+    }
+  }
 
   function handleFileSelect(e) {
     const file = e.target.files?.[0];
@@ -618,6 +635,68 @@ function SettingsPage() {
                   <kbd className="settings-kbd">{s.keys}</kbd>
                 </div>
               ))}
+            </div>
+          </motion.section>
+
+          {/* Showcase & Demo Sprint Generator Card */}
+          <motion.section
+            className="settings-card"
+            whileHover={{ y: -2 }}
+            style={{
+              background: "linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(15, 23, 42, 0.8) 100%)",
+              border: "1px solid rgba(245, 158, 11, 0.25)",
+              borderRadius: 18,
+            }}
+          >
+            <div className="settings-card__header">
+              <div
+                className="settings-card__icon"
+                style={{
+                  background: "rgba(245, 158, 11, 0.15)",
+                  borderColor: "rgba(245, 158, 11, 0.35)",
+                  color: "#fbbf24",
+                }}
+              >
+                <Sparkles size={18} />
+              </div>
+              <div>
+                <h2 className="settings-card__title" style={{ color: "#fbbf24" }}>
+                  Showcase &amp; Demo Generator
+                </h2>
+                <p className="settings-card__subtitle">
+                  Instantly populate a complete agile sprint for viva presentations and recruiter demos
+                </p>
+              </div>
+            </div>
+
+            <div style={{ padding: "0 24px 22px" }}>
+              <p style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.5, margin: "0 0 16px" }}>
+                Generate a ready-to-present workspace board with 9 realistic sprint tasks, varied priority tags,
+                attachments, a 14-day velocity burndown chart, and team workload heatmap metrics.
+              </p>
+              <button
+                type="button"
+                onClick={handleCreateDemoSprint}
+                disabled={isGeneratingDemo}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "10px 18px",
+                  borderRadius: 10,
+                  background: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+                  border: "none",
+                  color: "#0f172a",
+                  fontSize: 13.5,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  boxShadow: "0 4px 14px rgba(245, 158, 11, 0.35)",
+                  transition: "all 0.18s ease",
+                }}
+              >
+                <Sparkles size={15} />
+                <span>{isGeneratingDemo ? "Creating Showcase Board…" : "⚡ Generate Demo Sprint Board"}</span>
+              </button>
             </div>
           </motion.section>
 

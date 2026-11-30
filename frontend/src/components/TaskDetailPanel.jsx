@@ -26,7 +26,7 @@ function getFileIcon(filename = "") {
   return "📎";
 }
 
-function TaskDetailPanel({ taskId, onClose, isOwner, currentUserId, members = [] }) {
+function TaskDetailPanel({ taskId, onClose, isOwner, currentUserId, members = [], onFocusTask }) {
   const tasks = useTasks();
   const { boards } = useBoards();
   const { updateTask, deleteTask, moveTask, uploadAttachment, removeAttachment } = useTasksActions();
@@ -428,6 +428,36 @@ function TaskDetailPanel({ taskId, onClose, isOwner, currentUserId, members = []
             </div>
           )}
         </div>
+
+        {onFocusTask && (
+          <button
+            type="button"
+            onClick={() => {
+              onFocusTask(task);
+              onClose();
+            }}
+            style={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 8,
+              padding: "10px 14px",
+              borderRadius: 8,
+              background: "linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2))",
+              border: "1px solid rgba(99, 102, 241, 0.4)",
+              color: "#a5b4fc",
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: "pointer",
+              marginTop: 14,
+              marginBottom: 8,
+              transition: "all 0.15s ease",
+            }}
+          >
+            🎯 Enter Deep Focus Session (Pomodoro)
+          </button>
+        )}
 
         {canEdit && (
           <button className="bp2-panel__delete" onClick={handleDelete}>

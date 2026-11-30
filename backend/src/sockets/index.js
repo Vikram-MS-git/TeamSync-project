@@ -116,6 +116,48 @@ export function attachSockets(httpServer, config) {
       }
     });
 
+    // Real-time collaborative multi-user cursor tracking
+    socket.on("cursor:move", (data) => {
+      if (data?.boardId) {
+        socket.to(BOARD_ROOM_PREFIX + data.boardId).emit("cursor:update", {
+          ...data,
+          userId: socket.user?.id,
+        });
+      }
+    });
+
+    socket.on("cursor:leave", (data) => {
+      if (data?.boardId) {
+        socket.to(BOARD_ROOM_PREFIX + data.boardId).emit("cursor:remove", {
+          userId: socket.user?.id,
+        });
+      }
+    });
+
+    // Real-time team emoji reactions
+    socket.on("reaction:send", (data) => {
+      if (data?.boardId && data?.emoji) {
+        io.to(BOARD_ROOM_PREFIX + data.boardId).emit("reaction:burst", {
+          emoji: data.emoji,
+          userId: socket.user?.id,
+          userName: data.userName || "Teammate",
+          id: Math.random().toString(36).substring(2, 9),
+        });
+      }
+    });
+
+    // Real-time deep focus state broadcast
+    socket.on("user:focus", (data) => {
+      if (data?.boardId) {
+        socket.to(BOARD_ROOM_PREFIX + data.boardId).emit("user:focus:update", {
+          userId: socket.user?.id,
+          userName: data.userName || "Teammate",
+          taskTitle: data.taskTitle,
+          isFocusing: Boolean(data.isFocusing),
+        });
+      }
+    });
+
     // Fires before the socket actually disconnects, while socket.rooms is
     // still populated — this is what makes a browser-tab close (not just
     // an explicit board:leave) clean up presence correctly.

@@ -1,0 +1,171 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0\fswiss\fcharset0 Arial;}{\f1\fswiss\fcharset0 Calibri;}}
+{\stylesheet
+{\s1\b\fs36\qc Heading 1;}
+{\s2\b\fs24 Heading 2;}
+{\s3\fs20 Heading 3;}
+}
+
+\pard\plain\s1\b\fs36\qc TEAMSYNC: Smart Team Collaboration and Project Management System\par
+\pard\plain\s2\fs24 Real-Time, Offline-First Agile Workspace with Optimistic Concurrency Control\par
+\pard\plain\s3\fs20 Master of Computer Applications (MCA) Mini Project II\par
+\pard\plain\s3\fs20 Candidate: VIKRAM M S (Reg No: 25205096) | Supervisor: Dr. K. ANURADHA\par
+\pard\plain\s3\fs20 Rathinam Technical Campus, Coimbatore - Anna University\par
+\page
+
+\pard\plain\s1\b\fs36 Abstract\par
+\pard\plain\s2\b\fs24 Executive Summary of TeamSync\par
+\pard\plain\s3\fs20 - Solves agile software engineering tool fragmentation between task boards, messaging, and storage.\par
+\pard\plain\s3\fs20 - Eliminates data loss during network disruptions through offline-first IndexedDB replication.\par
+\pard\plain\s3\fs20 - Prevents accidental overwrites through strict version-based Optimistic Concurrency Control (OCC).\par
+\pard\plain\s3\fs20 - Provides sub-50ms real-time multi-client updates using Socket.IO WebSockets.\par
+\pard\plain\s3\fs20 - Integrates automated team workload balancing analytics to prevent sprint bottlenecks.\par
+\page
+
+\pard\plain\s1\b\fs36 Existing System\par
+\pard\plain\s2\b\fs24 Review of Current Project Management Platforms\par
+\pard\plain\s3\fs20 - Trello (Atlassian): Popular drag-and-drop Kanban, but lacks native chat and requires paid power-ups for reporting.\par
+\pard\plain\s3\fs20 - Jira Software (Atlassian): Comprehensive enterprise burndown charts, but steep learning curve, high latency, and expensive.\par
+\pard\plain\s3\fs20 - Asana: Versatile task list views, but lacks real-time synchronous chat and crashes when network disconnects.\par
+\pard\plain\s3\fs20 - ClickUp: All-in-one feature strategy, but suffers from interface cognitive clutter and unreliable offline sync.\par
+\page
+
+\pard\plain\s1\b\fs36 Drawbacks of the Existing System\par
+\pard\plain\s2\b\fs24 Critical Operational Bottlenecks\par
+\pard\plain\s3\fs20 - Tool Fragmentation: Constant context switching across disconnected apps degrades team focus and velocity.\par
+\pard\plain\s3\fs20 - Offline Vulnerability: Web applications freeze or drop unsaved changes during network instability.\par
+\pard\plain\s3\fs20 - Destructive Last-Write-Wins: Simultaneous user mutations result in silent data overwrites.\par
+\pard\plain\s3\fs20 - Blind Task Assignment: Absence of automated workload scoring causes team burnout and sprint delivery delays.\par
+\pard\plain\s3\fs20 - High Subscription Costs: Proprietary commercial platforms impose expensive monthly per-seat licensing fees.\par
+\page
+
+\pard\plain\s1\b\fs36 Proposed System\par
+\pard\plain\s2\b\fs24 The TeamSync Innovation & Solution\par
+\pard\plain\s3\fs20 - Centralized Agile Hub: Integrates Kanban workflow, real-time team chat, file sharing, and sprint metrics.\par
+\pard\plain\s3\fs20 - Sub-50ms Real-Time Collaboration: Socket.IO bi-directional WebSocket engine scopes events to active boards.\par
+\pard\plain\s3\fs20 - Resilient Offline-First Architecture: Local PouchDB (IndexedDB) write pipeline guarantees zero data loss.\par
+\pard\plain\s3\fs20 - Strict Optimistic Concurrency Control: Integer version counter rejects stale mutations with HTTP 409 status.\par
+\pard\plain\s3\fs20 - Interactive Conflict Resolution: Visual side-by-side comparison modal lets users choose or merge conflicting edits.\par
+\pard\plain\s3\fs20 - Intelligent Workload Engine: Analyzes active task counts per member to recommend optimal sprint assignments.\par
+\page
+
+\pard\plain\s1\b\fs36 Advantages of the Proposed System\par
+\pard\plain\s2\b\fs24 High-Impact Comparative Advantages\par
+\pard\plain\s3\fs20 - Unified User Experience: Eliminates context switching by keeping communication directly beside task cards.\par
+\pard\plain\s3\fs20 - True Offline Continuity: Full read/write availability even with complete network disconnection.\par
+\pard\plain\s3\fs20 - Guaranteed Data Integrity: Eliminates silent data loss through deterministic version conflict detection.\par
+\pard\plain\s3\fs20 - Proactive Deadline Alerts: Visual urgency badges and automated 24-hour expiration warnings.\par
+\pard\plain\s3\fs20 - Cost-Effective & Scalable: Built on open-source web technologies with zero recurring licensing fees.\par
+\page
+
+\pard\plain\s1\b\fs36 System Configuration\par
+\pard\plain\s2\b\fs24 Hardware and Software Environment\par
+\pard\plain\s3\fs20 - Hardware (Development): Intel Core i5 / AMD Ryzen 5, 8GB+ RAM, 256GB SSD, Broadband Internet.\par
+\pard\plain\s3\fs20 - Client Hardware: Any modern PC, Mac, Chromebook, or mobile device with an HTML5 browser.\par
+\pard\plain\s3\fs20 - Frontend Stack: React 19, Vite 6, React Router v7, Framer Motion, Lucide React, PouchDB Browser.\par
+\pard\plain\s3\fs20 - Backend Stack: Node.js (v20+ / v24 LTS), Express.js, Socket.IO, Zod validation, JWT, Bcrypt.js, Multer.\par
+\pard\plain\s3\fs20 - Database & Storage: MongoDB v7.0/v8.0, Mongoose ODM, Cloudinary cloud storage with local disk fallback.\par
+\pard\plain\s3\fs20 - Testing & DevOps: Vitest (Frontend), Jest & Supertest (Backend), Docker Compose, Postman.\par
+\page
+
+\pard\plain\s1\b\fs36 Feasibility Study\par
+\pard\plain\s2\b\fs24 Comprehensive Three-Pillar Feasibility Analysis\par
+\pard\plain\s3\fs20 - Technical Feasibility: Proven high-performance stack (MERN + Socket.IO + PouchDB) with native browser support.\par
+\pard\plain\s3\fs20 - Operational Feasibility: Standard Kanban drag-and-drop paradigm requires minimal learning curve for agile teams.\par
+\pard\plain\s3\fs20 - Economic Feasibility: 100% open-source software stack completely eliminates enterprise licensing overhead.\par
+\pard\plain\s3\fs20 - Maintainability Feasibility: Modular tiered architecture with independent REST, WebSocket, and replication services.\par
+\page
+
+\pard\plain\s1\b\fs36 Methodology\par
+\pard\plain\s2\b\fs24 Iterative Agile Software Engineering Lifecycle\par
+\pard\plain\s3\fs20 - Sprint 1: Domain Modeling & Database Schema Architecture (MongoDB & Mongoose).\par
+\pard\plain\s3\fs20 - Sprint 2: Layered REST API Implementation with Zod Request Validation.\par
+\pard\plain\s3\fs20 - Sprint 3: React 19 Single Page Application Setup with Context State Management.\par
+\pard\plain\s3\fs20 - Sprint 4: Socket.IO Bi-directional Real-Time Room Integration and Presence Tracking.\par
+\pard\plain\s3\fs20 - Sprint 5: Offline-First Replication Pipeline with Browser PouchDB and Change Feeds.\par
+\pard\plain\s3\fs20 - Sprint 6: Optimistic Concurrency Control Engine & Conflict Resolution Modals.\par
+\pard\plain\s3\fs20 - Sprint 7: Enterprise SaaS UI Modernization with Dark/Light Design Tokens.\par
+\pard\plain\s3\fs20 - Sprint 8: Comprehensive Automated Verification (Jest, Supertest, Vitest, and RTL).\par
+\page
+
+\pard\plain\s1\b\fs36 Block Diagram & System Architecture\par
+\pard\plain\s2\b\fs24 Three-Tier Decoupled Architecture\par
+\pard\plain\s3\fs20 - Presentation Tier: React 19 SPA, Framer Motion Kanban, Local PouchDB Cache, Socket.IO Client.\par
+\pard\plain\s3\fs20 - Application Tier: Express.js REST API, Socket.IO Room Engine, JWT Authentication, Zod Schema Validator.\par
+\pard\plain\s3\fs20 - Persistence Tier: MongoDB Replica Sets, Cloudinary Asset Hosting, Encrypted Local Storage Fallback.\par
+\pard\plain\s3\fs20 - Concurrency Pipeline: Version verification check on all task mutation endpoints preventing race conditions.\par
+\page
+
+\pard\plain\s1\b\fs36 Data Flow & System Modeling\par
+\pard\plain\s2\b\fs24 DFD, ER Diagram & Use Case Hierarchy\par
+\pard\plain\s3\fs20 - DFD Level 0 (Context): Project Owner & Team Member exchange tasks, files, and chat messages with TeamSync.\par
+\pard\plain\s3\fs20 - DFD Level 1 (Processes): 1.0 Auth -> 2.0 Boards -> 3.0 Tasks & OCC -> 4.0 Chat -> 5.0 Analytics -> 6.0 Offline Sync.\par
+\pard\plain\s3\fs20 - Use Case Diagram: Differentiates Board Owner privileges (board management, analytics) from Member permissions.\par
+\pard\plain\s3\fs20 - ER Diagram: Defines relationships between Users, Boards, Tasks, ChatMessages, Activities, and Notifications.\par
+\page
+
+\pard\plain\s1\b\fs36 Module Description\par
+\pard\plain\s2\b\fs24 Core Subsystems of TeamSync\par
+\pard\plain\s3\fs20 - Module 1 (Auth & RBAC): Secure JWT authentication, bcrypt password hashing, and role-based permissions.\par
+\pard\plain\s3\fs20 - Module 2 (Live Kanban): Drag-and-drop column workflows, priority indicators, and live presence avatars.\par
+\pard\plain\s3\fs20 - Module 3 (OCC Engine): Version counter verification, HTTP 409 conflict detection, and interactive diff modal.\par
+\pard\plain\s3\fs20 - Module 4 (Offline Engine): Instant local IndexedDB updates with background sync queue and connection monitor.\par
+\pard\plain\s3\fs20 - Module 5 (Team Chat): Project-scoped WebSocket messaging with unread badges and persistent message history.\par
+\pard\plain\s3\fs20 - Module 6 (Workload & Analytics): Workload recommendation scoring and executive KPI productivity dashboard.\par
+\pard\plain\s3\fs20 - Module 7 (File Management): Multi-type document attachments backed by Cloudinary and local disk fallback.\par
+\page
+
+\pard\plain\s1\b\fs36 Database Design\par
+\pard\plain\s2\b\fs24 MongoDB Collections & Schema Structure\par
+\pard\plain\s3\fs20 - Users: _id, name, email (unique index), passwordHash, avatarUrl, createdAt.\par
+\pard\plain\s3\fs20 - Boards: _id, title, description, ownerId (ref Users), members (array), columns (array of id, title, order).\par
+\pard\plain\s3\fs20 - Tasks: _id, boardId, columnId, title, description, priority, dueDate, assigneeId, attachments, version (OCC Integer).\par
+\pard\plain\s3\fs20 - ChatMessages: _id, boardId, senderId, message, attachments, timestamp.\par
+\pard\plain\s3\fs20 - Activities & Notifications: System audit events and approaching deadline reminders (<24 hours).\par
+\page
+
+\pard\plain\s1\b\fs36 Results and Discussion\par
+\pard\plain\s2\b\fs24 Empirical Benchmarks & Test Verification\par
+\pard\plain\s3\fs20 - Socket.IO Broadcast Latency: 18 ms - 35 ms across active multi-client nodes.\par
+\pard\plain\s3\fs20 - Optimistic Local Write Latency: Under 5 ms using browser IndexedDB.\par
+\pard\plain\s3\fs20 - Production Bundle Performance: 219.05 kB gzipped client bundle built in 1.91 seconds (Vite 6).\par
+\pard\plain\s3\fs20 - OCC Conflict Reliability: 100% deterministic detection of stale concurrent writes via HTTP 409.\par
+\pard\plain\s3\fs20 - Backend Test Coverage: 14 test suites, 111 unit & integration tests passing (100%).\par
+\pard\plain\s3\fs20 - Frontend Test Coverage: 10 test suites, 26 Vitest test suites passing (100%).\par
+\page
+
+\pard\plain\s1\b\fs36 Conclusion\par
+\pard\plain\s2\b\fs24 Summary of Project Accomplishments\par
+\pard\plain\s3\fs20 - Successfully developed an enterprise-grade, offline-first agile collaboration and project management hub.\par
+\pard\plain\s3\fs20 - Resolved tool fragmentation by uniting Kanban boards, team messaging, and analytics into one workspace.\par
+\pard\plain\s3\fs20 - Eliminated data loss and overwrite errors via offline PouchDB replication and Optimistic Concurrency Control.\par
+\pard\plain\s3\fs20 - Achieved sub-50ms real-time collaboration with complete test suite coverage across frontend and backend.\par
+\pard\plain\s3\fs20 - Fulfills all technical and academic guidelines for the MCA Master Degree curriculum.\par
+\page
+
+\pard\plain\s1\b\fs36 Future Enhancement\par
+\pard\plain\s2\b\fs24 Strategic Technology Roadmap\par
+\pard\plain\s3\fs20 - AI-Driven Task Allocation: Machine-learning algorithms predicting sprint velocity and optimal member assignments.\par
+\pard\plain\s3\fs20 - Automated Multi-Channel Escalation: SMS and Web Push notification alerts for approaching sprint deadlines.\par
+\pard\plain\s3\fs20 - In-Browser Document Annotation: WebAssembly PDF and document markup directly inside task attachment views.\par
+\pard\plain\s3\fs20 - Distributed CouchDB Mesh: Multi-master synchronization across decentralized geographic edge nodes.\par
+\pard\plain\s3\fs20 - Native WebRTC Video Conferencing: One-click audio and video breakout rooms directly within project boards.\par
+\page
+
+\pard\plain\s1\b\fs36 References\par
+\pard\plain\s2\b\fs24 Academic Citations and Industry Standards\par
+\pard\plain\s3\fs20 1. React 19 Core Documentation, Meta Platforms, Inc., 2026.\par
+\pard\plain\s3\fs20 2. Node.js v24 LTS & Socket.IO Real-Time Architecture, OpenJS Foundation, 2026.\par
+\pard\plain\s3\fs20 3. Kleppmann, M. Designing Data-Intensive Applications, O'Reilly Media, 2017.\par
+\pard\plain\s3\fs20 4. Fowler, M. Patterns of Enterprise Application Architecture, Addison-Wesley, 2002.\par
+\pard\plain\s3\fs20 5. MongoDB & Mongoose Object Data Modeling Documentation, MongoDB Inc., 2026.\par
+\pard\plain\s3\fs20 6. Sommerville, I. Software Engineering, 10th Edition, Pearson Education, 2015.\par
+\page
+
+\pard\plain\s1\b\fs36 Thank You\par
+\pard\plain\s2\b\fs24 Questions & Answers\par
+\pard\plain\s3\fs20 Candidate: VIKRAM M S (Register No: 25205096)\par
+\pard\plain\s3\fs20 Supervisor: Dr. K. ANURADHA, Professor & Director, Dept. of MCA\par
+\pard\plain\s3\fs20 Rathinam Technical Campus, Coimbatore - 641021\par
+\pard\plain\s3\fs20 Open for Panel Discussion and Evaluation\par
+}

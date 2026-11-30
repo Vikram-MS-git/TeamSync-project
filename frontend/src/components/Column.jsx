@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTasksActions } from "../context/TasksContext";
+import { fireConfetti } from "../utils/confetti";
 
 const STATUS_THEME = {
   "To Do": { accent: "#8b6ff2", tint: "rgba(139, 111, 242, 0.08)" },
@@ -44,7 +45,12 @@ function Column({ title, children, columnId, isOwner, onAddTask }) {
     setIsDragOver(false);
 
     const taskId = e.dataTransfer.getData("text/task-id");
-    if (taskId) moveTask(taskId, columnId);
+    if (taskId) {
+      moveTask(taskId, columnId);
+      if (title.toLowerCase().includes("done")) {
+        fireConfetti(e.clientX, e.clientY);
+      }
+    }
   }
 
   return (

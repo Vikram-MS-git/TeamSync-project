@@ -14,6 +14,8 @@ const router = Router();
 router.use(authenticate); // every route below requires a valid token
 
 router.get("/", boardController.listBoards);
+router.post("/demo-board", boardController.createDemoBoard);
+router.post("/:id/demo-data", boardController.seedDemoData);
 router.get("/:id/stats", boardController.getBoardStats);
 router.get("/:id/members", boardController.listMembers);
 router.post("/:id/members", validate(inviteMemberSchema), boardController.inviteMember);

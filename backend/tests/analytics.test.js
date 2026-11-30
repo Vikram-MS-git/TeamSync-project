@@ -118,6 +118,16 @@ describe("Workload & Productivity Analytics Engine", () => {
       expect(bobStats.pendingTasks).toBe(1);
       expect(bobStats.overdueTasks).toBe(1);
       expect(bobStats.completionRate).toBe(0);
+
+      // Verify sprint burndown and workload heatmap
+      expect(res.body.sprintBurndown).toBeDefined();
+      expect(res.body.sprintBurndown.days).toHaveLength(14);
+      expect(res.body.sprintBurndown.ideal).toHaveLength(14);
+      expect(res.body.sprintBurndown.velocity).toBeDefined();
+
+      expect(res.body.workloadHeatmap).toBeDefined();
+      expect(res.body.workloadHeatmap.columns).toHaveLength(6);
+      expect(res.body.workloadHeatmap.members).toHaveLength(2);
     });
 
     it("forbids non-members from viewing board analytics", async () => {
@@ -167,6 +177,40 @@ describe("Workload & Productivity Analytics Engine", () => {
       expect(res.body.overview.completedTasks).toBe(1);
       expect(res.body.overview.pendingTasks).toBe(1);
       expect(res.body.overview.activeBoardsCount).toBe(2);
+      expect(res.body.sprintBurndown).toBeDefined();
+      expect(res.body.workloadHeatmap).toBeDefined();
+    });
+  });
+
+  describe("Showcase Mode – Demo Sprint Data Generator", () => {
+    it("POST /api/boards/:id/demo-data seeds realistic sprint tasks onto a board", async () => {
+      const { token, user } = await registerUser();
+      const board = await createBoard(token);
+
+      const res = await request(app)
+        .post(`/api/boards/${board.id}/demo-data`)
+        .set("Authorization", authHeader(token));
+
+      expect(res.status).toBe(201);
+      expect(res.body.count).toBeGreaterThanOrEqual(8);
+      expect(Array.isArray(res.body.tasks)).toBe(true);
+
+      const tasksInDb = await Task.find({ boardId: board.id });
+      expect(tasksInDb.length).toBe(res.body.count);
+    });
+
+    it("POST /api/boards/demo-board creates a new populated demo sprint board", async () => {
+      const { token, user } = await registerUser();
+
+      const res = await request(app)
+        .post("/api/boards/demo-board")
+        .set("Authorization", authHeader(token));
+
+      expect(res.status).toBe(201);
+      expect(res.body.name).toContain("Sprint 42");
+
+      const tasksInDb = await Task.find({ boardId: res.body.id });
+      expect(tasksInDb.length).toBeGreaterThanOrEqual(8);
     });
   });
 });

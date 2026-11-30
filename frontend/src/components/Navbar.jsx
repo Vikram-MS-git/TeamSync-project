@@ -38,7 +38,7 @@ const NAV_ITEMS = [
   { label: "Chat", to: "/chat", Icon: MessageSquare },
   { label: "Notifications", to: "/notifications", Icon: Bell },
   { label: "Analytics", to: "/analytics", Icon: BarChart3 },
-  { label: "Settings", to: "/settings", Icon: Settings },
+  { label: "Settings", to: "/settings", Icon: Settings, iconOnly: true },
 ];
 
 function timeAgo(isoString) {
@@ -136,17 +136,23 @@ export default function Navbar({ onOpenSearch }) {
 
           {/* Desktop Navigation Links */}
           <nav className="hnav__links" aria-label="Main Navigation">
-            {NAV_ITEMS.map(({ label, to, end, Icon }) => (
+            {NAV_ITEMS.map(({ label, to, end, Icon, iconOnly }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
+                title={label}
+                aria-label={label}
                 className={({ isActive }) =>
-                  `hnav__link ${isActive ? "hnav__link--active" : ""}`
+                  `hnav__link ${iconOnly ? "hnav__link--icon-only" : ""} ${isActive ? "hnav__link--active" : ""}`
                 }
               >
                 <Icon className="hnav__link-icon" />
-                <span>{label}</span>
+                {iconOnly ? (
+                  <span className="sr-only">{label}</span>
+                ) : (
+                  <span>{label}</span>
+                )}
               </NavLink>
             ))}
           </nav>

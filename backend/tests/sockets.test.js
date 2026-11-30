@@ -308,4 +308,53 @@ describe("Socket.IO real-time layer", () => {
       expect(thirdUpdate.users).toEqual([owner.id]);
     });
   });
+
+  describe("collaborative cursors", () => {
+    it("broadcasts live cursor movements to other users viewing the same board", async () => {
+      const { token: ownerToken, user: owner } = await registerUser();
+      const { token: memberToken, user: member } = await registerUser();
+      const board = await createBoard(ownerToken);
+      await addBoardMember(board.id, member.id);
+
+      const ownerSocket = connectAs(ownerToken);
+      const memberSocket = connectAs(memberToken);
+      await Promise.all([waitForEvent(ownerSocket, "connect"), waitForEvent(memberSocket, "connect")]);
+
+      ownerSocket.emit("board:join", board.id);
+      memberSocket.emit("board:join", board.id);
+      await new Promise((r) => setTimeout(r, 100));
+
+      const cursorPromise = waitForEvent(memberSocket, "cursor:update");
+      ownerSocket.emit("cursor:move", { boardId: board.id, x: 250, y: 380, userName: "Owner" });
+
+      const cursorEvent = await cursorPromise;
+      expect(cursorEvent.userId).toBe(owner.id);
+      expect(cursorEvent.x).toBe(250);
+      expect(cursorEvent.y).toBe(380);
+      expect(cursorEvent.userName).toBe("Owner");
+    });
+
+    it("broadcasts emoji reactions to other users on the board", async () => {
+      const { token: ownerToken } = await registerUser();
+      const { token: memberToken } = await registerUser();
+      const board = await createBoard(ownerToken);
+      const memberRes = await registerUser();
+      await addBoardMember(board.id, memberRes.user.id);
+
+      const ownerSocket = connectAs(ownerToken);
+      const memberSocket = connectAs(memberRes.token);
+      await Promise.all([waitForEvent(ownerSocket, "connect"), waitForEvent(memberSocket, "connect")]);
+
+      ownerSocket.emit("board:join", board.id);
+      memberSocket.emit("board:join", board.id);
+      await new Promise((r) => setTimeout(r, 100));
+
+      const reactionPromise = waitForEvent(memberSocket, "reaction:burst");
+      ownerSocket.emit("reaction:send", { boardId: board.id, emoji: "🚀", userName: "Tester" });
+
+      const reactionEvent = await reactionPromise;
+      expect(reactionEvent.emoji).toBe("🚀");
+      expect(reactionEvent.userName).toBe("Tester");
+    });
+  });
 });

@@ -57,3 +57,12 @@ export function fetchBoardInvitations(id) {
 export function kickBoardMember(id, userId) {
   return apiFetch(`/api/boards/${id}/members/${userId}`, { method: "DELETE" });
 }
+
+// One-click demo data generation
+export function seedDemoSprintData(boardId) {
+  return apiFetch(`/api/boards/${boardId}/demo-data`, { method: "POST" });
+}
+
+export function createDemoBoard() {
+  return apiFetch("/api/boards/demo-board", { method: "POST" });
+}

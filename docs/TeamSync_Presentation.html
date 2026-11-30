@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamSync – Project Presentation</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      --slide-bg: rgba(30, 41, 59, 0.85);
+      --slide-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: #818cf8;
+      --accent: #06b6d4;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --card-bg: rgba(15, 23, 42, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="light"] {
+      --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      --slide-bg: rgba(255, 255, 255, 0.95);
+      --slide-border: rgba(0, 0, 0, 0.1);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #6366f1;
+      --accent: #0284c7;
+      --accent-green: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --card-bg: #f8fafc;
+      --card-border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      overflow-x: hidden;
+      padding: 20px;
+      transition: background 0.3s ease;
+    }
+
+    /* Top Navigation Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slide-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button.btn {
+      background: var(--card-bg);
+      border: 1px solid var(--slide-border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    button.btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    select.slide-select {
+      background: var(--card-bg);
+      border: 1px solid var(--slide-border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Presentation Slide Stage */
+    .deck-container {
+      margin-top: 60px;
+      width: 100%;
+      max-width: 1140px;
+      aspect-ratio: 16 / 9;
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: var(--slide-bg);
+      border: 1px solid var(--slide-border);
+      border-radius: 20px;
+      padding: 44px 56px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      flex-direction: column;
+      position: relative;
+      animation: fadeIn 0.35s ease-out;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Slide Header */
+    .slide-header {
+      border-bottom: 2px solid var(--slide-border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .slide-category {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-bottom: 4px;
+    }
+
+    .slide-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      background: linear-gradient(90deg, var(--text-main), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide-badge {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--primary-light);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    /* Slide Content & Layouts */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-list li {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .bullet-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--primary-light);
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .bullet-list li strong {
+      color: var(--text-main);
+    }
+
+    /* Comparison Table */
+    table.data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    table.data-table th {
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--text-main);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-size: 0.78rem;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tr.highlight td {
+      background: rgba(99, 102, 241, 0.1);
+      font-weight: 600;
+      color: var(--primary-light);
+    }
+
+    /* Diagram Code / Pre Block */
+    .diagram-box {
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.82rem;
+      color: #38bdf8;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Metric Stat Box */
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-number {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--accent-green);
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    /* Speaker Notes Bar */
+    .speaker-notes-drawer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--slide-border);
+      padding: 14px 24px;
+      display: none;
+      z-index: 90;
+      box-shadow: 0 -10px 25px rgba(0,0,0,0.4);
+    }
+
+    .speaker-notes-drawer.open {
+      display: block;
+    }
+
+    .speaker-notes-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .speaker-notes-content {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    /* Footer Slide Tracker */
+    .slide-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--slide-border);
+      padding-top: 10px;
+    }
+
+    /* Print View Setup (Ctrl+P -> 1 slide per page PDF) */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 !important;
+      }
+      .top-bar, .speaker-notes-drawer {
+        display: none !important;
+      }
+      .deck-container {
+        margin: 0 !important;
+        max-width: 100% !important;
+        display: block !important;
+      }
+      .slide {
+        display: flex !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        aspect-ratio: 16 / 9;
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- Top Navigation Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <span>TEAMSYNC</span>
+      <span class="brand-badge">MCA CAPSTONE PPT</span>
+    </div>
+
+    <div class="nav-controls">
+      <select id="slideDropdown" class="slide-select" onchange="jumpToSlide(parseInt(this.value))">
+        <option value="1">1. Title Slide</option>
+        <option value="2">2. Abstract</option>
+        <option value="3">3. Existing System</option>
+        <option value="4">4. Drawbacks of Existing System</option>
+        <option value="5">5. Proposed System</option>
+        <option value="6">6. Advantages of Proposed System</option>
+        <option value="7">7. System Configuration</option>
+        <option value="8">8. Feasibility Study</option>
+        <option value="9">9. Methodology</option>
+        <option value="10">10. Architecture & Block Diagram</option>
+        <option value="11">11. DFD / ER / Use Case Diagrams</option>
+        <option value="12">12. Module Description</option>
+        <option value="13">13. Database Design</option>
+        <option value="14">14. Results & Discussion</option>
+        <option value="15">15. Conclusion</option>
+        <option value="16">16. Future Enhancement & References</option>
+        <option value="17">17. Thank You / Viva Q&A</option>
+      </select>
+
+      <button class="btn" onclick="prevSlide()" title="Previous Slide (Left Arrow)">◀ Prev</button>
+      <button class="btn btn-primary" onclick="nextSlide()" title="Next Slide (Right Arrow / Space)">Next ▶</button>
+      <button class="btn" onclick="toggleSpeakerNotes()" title="Toggle Speaker Notes (N key)">Notes</button>
+      <button class="btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">Theme</button>
+      <button class="btn" onclick="window.print()" title="Print to PDF / Save Slides">Export PDF</button>
+    </div>
+  </header>
+
+  <!-- Presentation Stage Deck -->
+  <main class="deck-container">
+
+    <!-- SLIDE 1: Title Slide -->
+    <section class="slide active" id="slide-1" data-note="Welcome respected examiners, evaluators, and faculty. Today I present TeamSync, a smart team collaboration and project management system developed as an MCA mini-project capstone.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Course: 25CAP301 MINI PROJECT II | MCA 2026-2027</div>
+          <h1 class="slide-title">TEAMSYNC</h1>
+        </div>
+        <div class="slide-badge">FINAL VIVA-VOCE</div>
+      </div>
+      <div class="slide-body" style="justify-content: center; text-align: center; gap: 24px;">
+        <h2 style="font-size: 1.8rem; font-weight: 700; color: var(--accent);">Smart Team Collaboration & Project Management System</h2>
+        <p style="font-size: 1.15rem; color: var(--text-muted); max-width: 800px; margin: 0 auto; line-height: 1.6;">
+          A Full-Stack, Real-Time, Offline-First Agile Engineering Hub with Optimistic Concurrency Control, Live Presence, and Intelligent Workload Balancing
+        </p>
+
+        <div class="grid-2" style="max-width: 800px; margin: 20px auto 0; text-align: left;">
+          <div class="card">
+            <span class="card-title">👨‍💻 Candidate Information</span>
+            <div class="card-text">
+              <strong>Name:</strong> VIKRAM M S<br>
+              <strong>Register No:</strong> 25205096<br>
+              <strong>Degree:</strong> Master of Computer Applications (MCA)<br>
+              <strong>Department:</strong> Department of MCA
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-title">🏛️ Institution & Supervisor</span>
+            <div class="card-text">
+              <strong>Supervisor:</strong> Dr. K. ANURADHA, M.C.A., M.Phil., Ph.D.<br>
+              <strong>Designation:</strong> Professor & Director, Dept. of MCA<br>
+              <strong>Institution:</strong> Rathinam Technical Campus (Autonomous)<br>
+              <strong>Affiliation:</strong> Anna University, Chennai
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Smart Team Collaboration System</span>
+        <span>Slide 1 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Abstract -->
+    <section class="slide" id="slide-2" data-note="Explain the core problem of tool fragmentation, offline data vulnerability, and last-write-wins collisions, and how TeamSync resolves them with a unified MERN + Socket.IO + PouchDB architecture.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Overview & Problem Statement</div>
+          <h1 class="slide-title">Abstract</h1>
+        </div>
+        <div class="slide-badge">Executive Summary</div>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.25);">
+          <p class="card-text" style="font-size: 1rem; color: var(--text-main); line-height: 1.65;">
+            Modern agile software engineering squads suffer from <strong>tool fragmentation</strong> (switching between Jira, Slack, Trello, and Drive), <strong>loss of unsaved edits</strong> during intermittent network disruptions, and <strong>silent data overwrites</strong> caused by naive "last-write-wins" concurrency policies.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title" style="color: var(--accent);">🚀 Live Real-Time Kanban</div>
+            <div class="card-text">
+              Interactive drag-and-drop task workflows with sub-50ms multi-client WebSocket synchronization and live presence tracking.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-green);">💾 True Offline-First Architecture</div>
+            <div class="card-text">
+              Client-side PouchDB (IndexedDB) write pipeline ensures full read/write availability even with complete network disconnection.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-rose);">🛡️ Concurrency Safety (OCC)</div>
+            <div class="card-text">
+              Integer-based version control rejecting stale simultaneous mutations with HTTP 409 status and side-by-side visual diff resolution.
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">💬 Project-Scoped Team Chat</div>
+            <div class="card-text">Integrated WebSocket communication drawer with persistent history, eliminating third-party chat context switching.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">📊 Workload & Velocity Analytics</div>
+            <div class="card-text">Automated workload scoring and capacity metrics to eliminate sprint bottlenecks and prevent developer burnout.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Abstract</span>
+        <span>Slide 2 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Existing System -->
+    <section class="slide" id="slide-3" data-note="Highlight existing platforms like Trello, Jira, Asana, and ClickUp, showing that while each has individual strengths, none seamlessly integrate offline-first replication, OCC, and native chat.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Literature Review</div>
+          <h1 class="slide-title">Existing System</h1>
+        </div>
+        <div class="slide-badge">Current Market Review</div>
+      </div>
+      <div class="slide-body">
+        <p class="card-text" style="font-size: 0.95rem;">
+          In modern software teams, project collaboration relies on commercial point-solution platforms. Below is an evaluation of the prevailing systems:
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="color: #60a5fa;">📋 Trello (Atlassian)</div>
+            <ul class="bullet-list">
+              <li>Popularized visual drag-and-drop Kanban methodology.</li>
+              <li><strong>Major Deficiencies:</strong> Lacks integrated team chat; requires third-party paid "Power-Ups" for sprint metrics; read-only offline web access.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color: #38bdf8;">⚙️ Jira Software (Atlassian)</div>
+            <ul class="bullet-list">
+              <li>Comprehensive enterprise issue tracker with burndown analytics.</li>
+              <li><strong>Major Deficiencies:</strong> Extreme cognitive complexity, steep learning curve, sluggish responsiveness, and expensive per-user licensing.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color: #f472b6;">📝 Asana</div>
+            <ul class="bullet-list">
+              <li>Versatile task lists, timelines, and multi-project dashboards.</li>
+              <li><strong>Major Deficiencies:</strong> Lacks native synchronous chat (comments only); completely unusable offline on desktop; silent last-write-wins overwriting.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color: #a78bfa;">📦 ClickUp</div>
+            <ul class="bullet-list">
+              <li>"One app to replace them all" combining docs, goals, and tasks.</li>
+              <li><strong>Major Deficiencies:</strong> Severe interface clutter, heavy RAM consumption, frequent sync glitches, and costly tier lockouts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Literature Survey</span>
+        <span>Slide 3 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Drawbacks of the Existing System -->
+    <section class="slide" id="slide-4" data-note="Drill down into the 5 core pain points: tool switching, data loss offline, silent overwrite collisions, lack of automated capacity visibility, and high subscription pricing.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Problem Analysis</div>
+          <h1 class="slide-title">Drawbacks of the Existing System</h1>
+        </div>
+        <div class="slide-badge">Operational Deficiencies</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card" style="border-left: 4px solid var(--accent-rose);">
+            <div class="card-title">1. Severe Tool Fragmentation</div>
+            <div class="card-text">
+              Teams are forced to shuffle across separate tabs for Kanban (Trello), instant messaging (Slack), and files (Google Drive). Studies reveal developers lose up to <strong>20% of their workday</strong> to cognitive context switching.
+            </div>
+          </div>
+          <div class="card" style="border-left: 4px solid var(--accent-rose);">
+            <div class="card-title">2. Zero Offline Resilience</div>
+            <div class="card-text">
+              Standard web apps instantly freeze or drop input when Wi-Fi drops. Field engineers, remote commuters, or traveling developers cannot create or update tasks without active internet.
+            </div>
+          </div>
+          <div class="card" style="border-left: 4px solid var(--accent-rose);">
+            <div class="card-title">3. Destructive Last-Write-Wins (LWW)</div>
+            <div class="card-text">
+              When two collaborators edit the same task description or status concurrently, the server blindly saves the latest HTTP timestamp, silently destroying the earlier developer's contribution.
+            </div>
+          </div>
+          <div class="card" style="border-left: 4px solid var(--accent-rose);">
+            <div class="card-title">4. Blind Workload Distribution</div>
+            <div class="card-text">
+              Project leads assign tasks without automated workload bandwidth metrics, overloading senior developers while junior engineers sit idle, creating sprint delivery bottlenecks.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-left: 4px solid var(--accent-amber);">
+          <div class="card-title">5. High Recurring SaaS Costs & Vendor Lock-In</div>
+          <div class="card-text">
+            Commercial solutions lock essential features (sprint analytics, export tools, custom workflows) behind expensive per-user monthly tiers ($10–$25/user/month), proving cost-prohibitive for startups and academic setups.
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Problem Analysis</span>
+        <span>Slide 4 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Proposed System -->
+    <section class="slide" id="slide-5" data-note="Introduce TeamSync as the all-in-one remedy: interactive Kanban, real-time presence, sub-50ms Socket.IO, PouchDB local write pipeline, and OCC conflict resolution.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">System Architecture & Vision</div>
+          <h1 class="slide-title">Proposed System: TeamSync</h1>
+        </div>
+        <div class="slide-badge">The Solution</div>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="background: rgba(6, 182, 212, 0.08); border-color: rgba(6, 182, 212, 0.3);">
+          <div class="card-text" style="font-size: 1.02rem; color: var(--text-main);">
+            <strong>TeamSync</strong> is an enterprise-grade, real-time, offline-first collaborative workspace designed to harmonize visual task coordination, synchronous team communication, deadline management, and workload distribution.
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">⚡ Sub-50ms Real-Time Engine</div>
+            <div class="card-text">
+              Integrated Socket.IO bi-directional channels broadcast card moves, edits, and chat messages instantaneously across all connected team members.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">📦 Dual-Tier Persistence</div>
+            <div class="card-text">
+              Local writes commit instantly to in-browser IndexedDB (PouchDB) with zero perceived latency, automatically syncing to remote MongoDB upon reconnection.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🛡️ Version-Based OCC</div>
+            <div class="card-text">
+              Strict integer version tracking (`version: Number`) prevents accidental overwriting. Conflicting writes trigger an interactive side-by-side diff modal.
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">📊 Executive Dashboard & KPIs</div>
+            <div class="card-text">
+              Live metrics displaying total tasks, sprint completion percentage, urgent deadlines, and team workload distribution per collaborator.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">📎 Multi-Format Document Management</div>
+            <div class="card-text">
+              Seamless file uploading (PDF, Word, Excel, images, archives) directly attached to tasks with Cloudinary cloud storage and encrypted local disk fallback.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Proposed System</span>
+        <span>Slide 5 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Advantages of the Proposed System -->
+    <section class="slide" id="slide-6" data-note="Walk through this comparative matrix. This table provides strong evidence during viva-voce that the system delivers quantifiable improvements over Trello and Jira.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Comparative Advantage</div>
+          <h1 class="slide-title">Advantages of the Proposed System</h1>
+        </div>
+        <div class="slide-badge">Feature Matrix</div>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Evaluation Parameter</th>
+              <th>Existing Tools (Trello / Jira / Asana)</th>
+              <th>TeamSync (Proposed System)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Real-Time Synchronization</strong></td>
+              <td>Unidirectional polling or delayed webhooks</td>
+              <td style="color: var(--accent-green); font-weight: 700;">Bi-directional WebSockets (Sub-50ms latency)</td>
+            </tr>
+            <tr>
+              <td><strong>Offline Capability</strong></td>
+              <td>Read-only or web app fails completely</td>
+              <td style="color: var(--accent-green); font-weight: 700;">Full Read/Write with In-Browser PouchDB (IndexedDB)</td>
+            </tr>
+            <tr>
+              <td><strong>Concurrent Edit Handling</strong></td>
+              <td>Naive Last-Write-Wins (Silent data loss)</td>
+              <td style="color: var(--accent-green); font-weight: 700;">OCC Integer Version Check + HTTP 409 Diff Resolution</td>
+            </tr>
+            <tr>
+              <td><strong>Workspace Integration</strong></td>
+              <td>Fragmented across 3+ external subscriptions</td>
+              <td style="color: var(--accent-green); font-weight: 700;">Unified UI: Kanban + Chat + Files + Workload Charts</td>
+            </tr>
+            <tr>
+              <td><strong>Workload Balancing</strong></td>
+              <td>Manual estimation by sprint manager</td>
+              <td style="color: var(--accent-green); font-weight: 700;">Automated workload scoring recommending low-burden members</td>
+            </tr>
+            <tr>
+              <td><strong>Urgency & Alerts</strong></td>
+              <td>External batch emails with delivery lag</td>
+              <td style="color: var(--accent-green); font-weight: 700;">Real-time visual card urgency badges + <24h In-App Alerts</td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>Licensing & Deployment</strong></td>
+              <td>Expensive monthly per-user SaaS fees</td>
+              <td style="color: var(--accent-green); font-weight: 700;">100% Open-Source Stack with Zero Recurring Licensing Costs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Advantages</span>
+        <span>Slide 6 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: System Configuration -->
+    <section class="slide" id="slide-7" data-note="Detail the exact hardware requirements for development/server and client devices, as well as the exact software versions utilized (React 19, Node v24, MongoDB, etc.).">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">System Specifications</div>
+          <h1 class="slide-title">System Configuration</h1>
+        </div>
+        <div class="slide-badge">HW & SW Specs</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Hardware Specs -->
+          <div class="card">
+            <div class="card-title" style="color: var(--accent);">💻 Hardware Specifications</div>
+            <ul class="bullet-list">
+              <li><strong>Server / Development Machine:</strong>
+                <br>• Processor: Intel Core i5 / AMD Ryzen 5 (2.4 GHz+)
+                <br>• RAM: 8 GB Minimum (16 GB Recommended)
+                <br>• Storage: 256 GB SSD (Minimum 2 GB free disk space)
+                <br>• Network: High-Speed Internet / LAN (10 Mbps+)
+              </li>
+              <li><strong>Client Device Requirements:</strong>
+                <br>• Any PC, Mac, iPad, or Android smartphone
+                <br>• Minimum 2 GB RAM & modern HTML5 browser
+                <br>• Display resolution: 1280x720 or higher
+              </li>
+            </ul>
+          </div>
+
+          <!-- Software Specs -->
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-green);">⚙️ Software Specifications</div>
+            <ul class="bullet-list">
+              <li><strong>Operating System:</strong> Windows 10/11, macOS, or Ubuntu 22.04+</li>
+              <li><strong>Frontend Engine:</strong> React 19, Vite 6, React Router v7, Framer Motion, Lucide React</li>
+              <li><strong>Backend Runtime:</strong> Node.js (v20+ / v24 LTS), Express.js 4.x</li>
+              <li><strong>Real-Time & Offline:</strong> Socket.IO 4.x, PouchDB Browser (IndexedDB)</li>
+              <li><strong>Database & ODM:</strong> MongoDB v7.0/v8.0, Mongoose ODM</li>
+              <li><strong>Security & Validation:</strong> JWT, Bcrypt.js, Zod Schema Validator</li>
+              <li><strong>Dev & Testing:</strong> VS Code, Vitest, RTL, Jest, Supertest, Postman</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Specifications</span>
+        <span>Slide 7 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Feasibility Study -->
+    <section class="slide" id="slide-8" data-note="Explain the three pillars of feasibility: technical viability of the modern web stack, high user adoption from standard Kanban UX, and immense economic savings from open-source tools.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Feasibility Analysis</div>
+          <h1 class="slide-title">Feasibility Study</h1>
+        </div>
+        <div class="slide-badge">Triple-Pillar Evaluation</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="border-top: 4px solid var(--accent);">
+            <div class="card-title">1. Technical Feasibility</div>
+            <div class="card-text">
+              The project leverages modern, mature web standards:
+            </div>
+            <ul class="bullet-list">
+              <li><strong>React 19 & Vite:</strong> Ultra-fast hot module reloading and sub-2-second production builds.</li>
+              <li><strong>Socket.IO & Node.js:</strong> Asynchronous non-blocking I/O event loops handling hundreds of concurrent sockets.</li>
+              <li><strong>PouchDB IndexedDB:</strong> Standardized client database API natively supported in all web browsers.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--accent-green);">
+            <div class="card-title">2. Operational Feasibility</div>
+            <div class="card-text">
+              Designed for effortless enterprise adoption:
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Intuitive Kanban UX:</strong> Natural drag-and-drop task workflows requiring zero onboarding training.</li>
+              <li><strong>Responsive Layout:</strong> Flawless horizontal SaaS navigation across desktops, tablets, and mobile devices.</li>
+              <li><strong>Zero Installation:</strong> Runs instantly inside any web browser without local client software dependencies.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--accent-amber);">
+            <div class="card-title">3. Economic Feasibility</div>
+            <div class="card-text">
+              Maximum ROI with minimum capital outlay:
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Zero Licensing Costs:</strong> 100% open-source software stack (MERN + PouchDB).</li>
+              <li><strong>Cost-Effective Cloud Hosting:</strong> Easily deployable on free/affordable cloud tiers (Render, Vercel, Atlas).</li>
+              <li><strong>High Enterprise Savings:</strong> Replaces 4 separate commercial SaaS subscriptions.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Feasibility Study</span>
+        <span>Slide 8 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Methodology -->
+    <section class="slide" id="slide-9" data-note="Detail the 8-phase Agile sprint lifecycle used to engineer TeamSync from initial domain modeling to automated testing verification.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Software Development Life Cycle</div>
+          <h1 class="slide-title">Methodology</h1>
+        </div>
+        <div class="slide-badge">Iterative Agile Process</div>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="background: rgba(99, 102, 241, 0.08); padding: 12px 18px;">
+          <span class="card-text" style="font-weight: 600; color: var(--text-main);">
+            TeamSync was engineered following an <strong>Iterative Agile Scrum Methodology</strong> executed across 8 rigorous development phases:
+          </span>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent);">PHASE 1</span>
+            <div class="card-title" style="font-size: 0.95rem;">Requirements & Domain Modeling</div>
+            <div class="card-text" style="font-size: 0.82rem;">Defined data schemas for Users, Boards, Tasks, and Messages with integer OCC versioning.</div>
+          </div>
+          <div class="card">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent);">PHASE 2</span>
+            <div class="card-title" style="font-size: 0.95rem;">Backend REST & Sockets</div>
+            <div class="card-text" style="font-size: 0.82rem;">Engineered layered Controller-Service-Repository architecture with strict Zod validation.</div>
+          </div>
+          <div class="card">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent);">PHASE 3</span>
+            <div class="card-title" style="font-size: 0.95rem;">React 19 SPA & State</div>
+            <div class="card-text" style="font-size: 0.82rem;">Constructed modular Context providers (Auth, Boards, Tasks, Sockets, Notifications).</div>
+          </div>
+          <div class="card">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent);">PHASE 4</span>
+            <div class="card-title" style="font-size: 0.95rem;">Real-Time Socket Rooms</div>
+            <div class="card-text" style="font-size: 0.82rem;">Integrated bi-directional Socket.IO channels with dynamic board-scoped room joining.</div>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent-green);">PHASE 5</span>
+            <div class="card-title" style="font-size: 0.95rem;">PouchDB Offline Engine</div>
+            <div class="card-text" style="font-size: 0.82rem;">Client-side IndexedDB persistence, background sync queues, and change-feed reconciliation.</div>
+          </div>
+          <div class="card">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent-green);">PHASE 6</span>
+            <div class="card-title" style="font-size: 0.95rem;">OCC Concurrency Engine</div>
+            <div class="card-text" style="font-size: 0.82rem;">Enforced version checks on task mutations and built interactive conflict-resolution modal.</div>
+          </div>
+          <div class="card">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent-green);">PHASE 7</span>
+            <div class="card-title" style="font-size: 0.95rem;">SaaS UI Modernization</div>
+            <div class="card-text" style="font-size: 0.82rem;">Horizontal sticky header, theme switching, mobile drawer, and Lucide icons.</div>
+          </div>
+          <div class="card">
+            <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent-green);">PHASE 8</span>
+            <div class="card-title" style="font-size: 0.95rem;">Automated Verification</div>
+            <div class="card-text" style="font-size: 0.82rem;">14 backend test suites (111 tests) and 10 frontend test suites (26 suites).</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Methodology</span>
+        <span>Slide 9 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Block Diagram / Architecture -->
+    <section class="slide" id="slide-10" data-note="Walk through Tier 1 (React 19 + PouchDB + Socket Client), Tier 2 (Express API + Socket.IO Server sharing a single HTTP port), and Tier 3 (MongoDB & Cloudinary).">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">System Architecture</div>
+          <h1 class="slide-title">Block Diagram / Architecture</h1>
+        </div>
+        <div class="slide-badge">Three-Tier Architecture</div>
+      </div>
+      <div class="slide-body">
+        <div class="diagram-box">
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│                              TIER 1: CLIENT PRESENTATION LAYER                              │
+│  React 19 Single Page App  │  Framer Motion Kanban  │  PouchDB (IndexedDB Local Storage)    │
+│  Socket.IO Client (Events) │  JWT Local Auth Token  │  Offline Status & Conflict UI Modal   │
+└───────────────────────────────┬──────────────────────────────┬──────────────────────────────┘
+                                │ REST API (HTTP/JSON)         │ WebSocket (Bi-directional)
+                                ▼                              ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│                            TIER 2: APPLICATION & SERVICES LAYER                             │
+│   Unified Node.js / Express Server (Sharing single HTTP Port with Socket.IO Server)         │
+│   ├── Auth Middleware (JWT & Bcrypt)             ├── Socket Room Engine (board:&lt;id&gt;)        │
+│   ├── Zod Request Schema Validation              ├── Optimistic Concurrency Control (OCC)   │
+│   ├── Task & Board Business Services             ├── Smart Workload Allocation Algorithm    │
+│   └── Node-Cron Background Jobs                  └── Multer / Cloudinary Media Pipeline     │
+└──────────────────────────────────────────────┬──────────────────────────────────────────────┘
+                                               │ Mongoose ODM Data Access Layer
+                                               ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│                             TIER 3: DATA PERSISTENCE LAYER                                  │
+│   MongoDB Replica Sets (Users, Boards, Tasks with OCC version, ChatMessages, Notifications) │
+│   Cloud Media Storage (Cloudinary SDK CDN) with Fallback to Encrypted Local Disk Filesystem │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘</div>
+        <div class="grid-3">
+          <div class="card" style="padding: 12px 16px;">
+            <strong style="color: var(--accent);">Decoupled Modularity</strong>
+            <span class="card-text" style="font-size: 0.84rem;">Clean separation between UI state, REST endpoints, and WebSocket channels.</span>
+          </div>
+          <div class="card" style="padding: 12px 16px;">
+            <strong style="color: var(--accent-green);">Optimistic UI Updates</strong>
+            <span class="card-text" style="font-size: 0.84rem;">Kanban card moves commit instantly to local PouchDB (<5ms) before server round-trip.</span>
+          </div>
+          <div class="card" style="padding: 12px 16px;">
+            <strong style="color: var(--accent-rose);">Scoped Event Isolation</strong>
+            <span class="card-text" style="font-size: 0.84rem;">Sockets are authenticated and strictly partitioned into board-specific rooms.</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Architecture</span>
+        <span>Slide 10 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: DFD / ER / Use Case Diagram -->
+    <section class="slide" id="slide-11" data-note="Explain the DFD Level 0 context, DFD Level 1 sub-processes (Auth, Boards, Tasks/OCC, Chat, Workload, Offline sync), and the distinct Use Cases for Owners versus Members.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">System Modeling</div>
+          <h1 class="slide-title">Data Flow (DFD) & System Diagrams</h1>
+        </div>
+        <div class="slide-badge">DFD • ER • Use Case</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <!-- DFD Level 0 & 1 -->
+          <div class="card">
+            <div class="card-title" style="color: var(--accent);">📊 DFD Level 0 & Level 1</div>
+            <div class="card-text" style="font-size: 0.85rem;">
+              <strong>DFD Level 0 (Context):</strong><br>
+              External Actors (Board Owner & Team Member) ⇆ <strong>TeamSync System</strong> ⇆ MongoDB Storage.
+            </div>
+            <div class="card-text" style="font-size: 0.85rem; margin-top: 6px;">
+              <strong>DFD Level 1 Sub-Processes:</strong><br>
+              • 1.0 User Authentication<br>
+              • 2.0 Board & Column Workflows<br>
+              • 3.0 Task Operations & OCC Check<br>
+              • 4.0 Real-Time Chat & Sockets<br>
+              • 5.0 Workload & Velocity Engine<br>
+              • 6.0 Offline Reconciliation Loop
+            </div>
+          </div>
+
+          <!-- Use Case Diagram -->
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-green);">👤 Use Case Model</div>
+            <div class="card-text" style="font-size: 0.85rem;">
+              <strong>Role: Board Owner (Admin):</strong><br>
+              • Create & Configure Boards<br>
+              • Add / Remove Columns<br>
+              • Invite & Manage Members<br>
+              • View Workload Analytics<br>
+              • Delete Project Boards
+            </div>
+            <div class="card-text" style="font-size: 0.85rem; margin-top: 6px;">
+              <strong>Role: Team Member:</strong><br>
+              • Drag & Drop Kanban Cards<br>
+              • View 'My Tasks' Aggregator<br>
+              • Send Real-Time Chat Messages<br>
+              • Upload Task Attachments<br>
+              • Resolve OCC Conflict Banners
+            </div>
+          </div>
+
+          <!-- ER Diagram -->
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-rose);">🗄️ Entity-Relationship (ER)</div>
+            <div class="card-text" style="font-size: 0.85rem;">
+              <strong>Core Entities & Cardinality:</strong><br>
+              • <strong>User (1:N) Board:</strong> A user creates many boards (as Owner).<br>
+              • <strong>Board (N:M) User:</strong> Many users collaborate on many boards (as Members).<br>
+              • <strong>Board (1:N) Task:</strong> A board contains multiple task items.<br>
+              • <strong>User (1:N) Task:</strong> A member is assigned multiple tasks.<br>
+              • <strong>Task (1:N) Attachment:</strong> Embedded documents per task.<br>
+              • <strong>Board (1:N) ChatMessage:</strong> Persistent project messages.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • System Modeling</span>
+        <span>Slide 11 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: Module Description -->
+    <section class="slide" id="slide-12" data-note="Walk through each of the 6 core modules, emphasizing their functional responsibilities and implementation in the source code.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Subsystem Design</div>
+          <h1 class="slide-title">Module Description</h1>
+        </div>
+        <div class="slide-badge">Functional Subsystems</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">1. Authentication & Security</div>
+            <div class="card-text">
+              Stateless JWT tokens, HTTP-only cookie support, bcrypt salt hashing, and role-based permissions distinguishing project owners from collaborating team members.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">2. Interactive Live Kanban</div>
+            <div class="card-text">
+              Framer Motion drag-and-drop task workflows, dynamic column customization, priority urgency badges (Low, Medium, High, Urgent), and assignee avatars.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">3. Optimistic Concurrency (OCC)</div>
+            <div class="card-text">
+              Integer version validator in Mongoose. If a stale update is submitted, server responds with HTTP 409 and prompts an interactive visual diff modal.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">4. Offline-First PouchDB Sync</div>
+            <div class="card-text">
+              In-browser IndexedDB local write pipeline with network status detection, floating sync status indicator, and automatic change-feed reconciliation.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">5. Real-Time Chat & Presence</div>
+            <div class="card-text">
+              Socket.IO rooms scoped per project board, persistent chat history in MongoDB, live presence indicators, and unread notification counters.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">6. Workload Analytics & Files</div>
+            <div class="card-text">
+              Automated workload scoring recommending optimal assignees, executive KPI dashboard, and Cloudinary/local document attachments.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Modules</span>
+        <span>Slide 12 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: Database Design -->
+    <section class="slide" id="slide-13" data-note="Highlight the database dictionary: Users, Boards, Tasks (emphasizing the 'version' integer field for OCC), ChatMessages, and Notifications.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Data Architecture</div>
+          <h1 class="slide-title">Database Design</h1>
+        </div>
+        <div class="slide-badge">Mongoose Schema Design</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="color: var(--accent);">📋 Tasks Collection (Core OCC Schema)</div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Field Name</th><th>Data Type</th><th>Description / Constraints</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>_id</code></td><td>ObjectId</td><td>Primary Key</td></tr>
+                <tr><td><code>boardId</code></td><td>ObjectId (Ref)</td><td>Foreign Key referencing Boards</td></tr>
+                <tr><td><code>columnId</code></td><td>String</td><td>Identifier of active Kanban column</td></tr>
+                <tr><td><code>title</code></td><td>String</td><td>Task title (Zod validated)</td></tr>
+                <tr><td><code>priority</code></td><td>String</td><td>'low' | 'medium' | 'high' | 'urgent'</td></tr>
+                <tr><td><code>assigneeId</code></td><td>ObjectId (Ref)</td><td>Foreign Key referencing Users</td></tr>
+                <tr class="highlight"><td><code>version</code></td><td>Number</td><td>OCC Integer Counter (Increments on update)</td></tr>
+                <tr><td><code>attachments</code></td><td>Array[Object]</td><td>File metadata (name, url, size, type)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-green);">👥 Supporting Collections</div>
+            <ul class="bullet-list" style="font-size: 0.88rem;">
+              <li><strong>Users Collection:</strong>
+                <br>• Fields: <code>_id</code>, <code>name</code>, <code>email</code> (Unique Index), <code>passwordHash</code>, <code>avatarUrl</code>, <code>createdAt</code>.
+              </li>
+              <li><strong>Boards Collection:</strong>
+                <br>• Fields: <code>_id</code>, <code>title</code>, <code>description</code>, <code>ownerId</code> (Ref Users), <code>members</code> (Array of Ref Users), <code>columns</code> (Array of <code>{id, title, order}</code>).
+              </li>
+              <li><strong>ChatMessages Collection:</strong>
+                <br>• Fields: <code>_id</code>, <code>boardId</code> (Ref), <code>senderId</code> (Ref), <code>message</code>, <code>attachments</code>, <code>createdAt</code>.
+              </li>
+              <li><strong>Notifications & Activity:</strong>
+                <br>• Fields: <code>userId</code>, <code>type</code>, <code>title</code>, <code>read</code>, <code>timestamp</code> (Audit trail & 24h deadline alerts).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Database Design</span>
+        <span>Slide 13 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: Results and Discussion -->
+    <section class="slide" id="slide-14" data-note="Showcase the empirical performance metrics: sub-50ms socket latency, <5ms local write speed, 219kB gzipped bundle, 100% test pass rate.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Evaluation & Testing</div>
+          <h1 class="slide-title">Results and Discussion</h1>
+        </div>
+        <div class="slide-badge">Empirical Performance</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="stat-box">
+            <span class="stat-number">18-35 ms</span>
+            <span class="stat-label">Socket Broadcast Latency</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">&lt; 5 ms</span>
+            <span class="stat-label">Local PouchDB Write Speed</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">219 kB</span>
+            <span class="stat-label">Production Bundle Size</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">OCC Collision Detection</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="color: var(--accent);">🧪 Automated Test Suite Coverage</div>
+            <div class="card-text">
+              Comprehensive automated testing was executed across both backend and frontend layers:
+            </div>
+            <ul class="bullet-list" style="margin-top: 8px;">
+              <li><strong>Backend (Jest + Supertest):</strong> 14 test suites, <strong>111 unit & integration tests passing (100%)</strong> covering JWT, Sockets, and OCC.</li>
+              <li><strong>Frontend (Vitest + React Testing Library):</strong> 10 test suites, <strong>26 test suites passing (100%)</strong> verifying components and store contexts.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-green);">⚡ Build & Runtime Performance</div>
+            <div class="card-text">
+              Benchmarked on Node.js v24 LTS and Vite 6 tooling:
+            </div>
+            <ul class="bullet-list" style="margin-top: 8px;">
+              <li><strong>Vite Production Build Time:</strong> 1.91 seconds (2,329 modules transformed).</li>
+              <li><strong>REST API Average Round-Trip:</strong> 22 ms to 48 ms under standard concurrent user loads.</li>
+              <li><strong>Zero Memory Leaks:</strong> Socket rooms safely cleaned upon user disconnection.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Results</span>
+        <span>Slide 14 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: Conclusion -->
+    <section class="slide" id="slide-15" data-note="Conclude by summarizing the key deliverables: an enterprise-ready, offline-first collaboration hub that solves tool fragmentation and data integrity issues.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Project Summary</div>
+          <h1 class="slide-title">Conclusion</h1>
+        </div>
+        <div class="slide-badge">Milestone Accomplishments</div>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3);">
+          <div class="card-text" style="font-size: 1.05rem; color: var(--text-main); line-height: 1.6;">
+            <strong>TeamSync</strong> successfully bridges the gap between high-speed agile task coordination and resilient distributed data integrity, fulfilling all academic and technical requirements of the Anna University MCA curriculum.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🌟 Key Achievements Delivered</div>
+            <ul class="bullet-list">
+              <li><strong>Unified Agile Hub:</strong> Completely eliminated tool fragmentation by bringing tasks, chat, and files into one workspace.</li>
+              <li><strong>Zero Offline Vulnerability:</strong> In-browser IndexedDB replication ensures team members never lose work during network disconnects.</li>
+              <li><strong>Deterministic Concurrency:</strong> Strict OCC prevents silent data overwrites, offering users a transparent conflict resolution UI.</li>
+              <li><strong>Sub-50ms Collaboration:</strong> Instantaneous event broadcasts across team members with live presence avatars.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎯 Engineering Rigor & Quality</div>
+            <ul class="bullet-list">
+              <li><strong>Production-Grade Security:</strong> Stateless JWT authentication, bcrypt hashing, and Zod schema validation.</li>
+              <li><strong>100% Automated Test Coverage:</strong> Full suite of passing unit, integration, and UI component tests.</li>
+              <li><strong>Modern SaaS UI Standards:</strong> Horizontal layout, dark/light token switching, and mobile drawer accessibility.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Conclusion</span>
+        <span>Slide 15 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: Future Enhancement & References -->
+    <section class="slide" id="slide-16" data-note="Outline the strategic roadmap: AI task recommendations, multi-channel SMS alerts, WebAssembly document viewers, WebRTC video, and provide formal academic citations.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Roadmap & Bibliography</div>
+          <h1 class="slide-title">Future Enhancement & References</h1>
+        </div>
+        <div class="slide-badge">Roadmap & Citations</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Future Enhancements -->
+          <div class="card">
+            <div class="card-title" style="color: var(--accent);">🚀 Future Scope & Enhancements</div>
+            <ul class="bullet-list">
+              <li><strong>AI-Driven Task Allocation:</strong> Machine-learning algorithms analyzing historical sprint velocity and member skills to predict task durations.</li>
+              <li><strong>Automated Multi-Channel Escalation:</strong> Web Push and Twilio SMS alerts for imminent sprint blockers (<6 hours).</li>
+              <li><strong>In-Browser Document Annotation:</strong> WebAssembly PDF/Office markup tool directly inside task preview modals.</li>
+              <li><strong>Peer-to-Peer CouchDB Sync:</strong> Multi-master distributed edge synchronization for offline remote clusters.</li>
+              <li><strong>Integrated WebRTC Video Rooms:</strong> One-click ephemeral audio/video breakout calls embedded in boards.</li>
+            </ul>
+          </div>
+
+          <!-- References -->
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-green);">📚 Academic & Technical References</div>
+            <ul class="bullet-list" style="font-size: 0.84rem;">
+              <li><strong>1. React 19 Core Documentation</strong>, Meta Platforms, Inc., 2026.</li>
+              <li><strong>2. Node.js v24 LTS & Express.js Architecture</strong>, OpenJS Foundation, 2026.</li>
+              <li><strong>3. Socket.IO Real-Time Engine Documentation</strong>, 2026.</li>
+              <li><strong>4. Kleppmann, M.</strong> *Designing Data-Intensive Applications*, O'Reilly Media, 2017.</li>
+              <li><strong>5. Fowler, M.</strong> *Patterns of Enterprise Application Architecture*, Addison-Wesley, 2002.</li>
+              <li><strong>6. Sommerville, I.</strong> *Software Engineering*, 10th Edition, Pearson, 2015.</li>
+              <li><strong>7. MongoDB & Mongoose Object Modeling Guides</strong>, MongoDB Inc., 2026.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Future Scope & References</span>
+        <span>Slide 16 of 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: Thank You -->
+    <section class="slide" id="slide-17" data-note="Thank the supervisor, chairperson, and evaluators. Invite questions, critique, and viva-voce discussion.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Viva-Voce Presentation</div>
+          <h1 class="slide-title">Thank You!</h1>
+        </div>
+        <div class="slide-badge">Q & A Session</div>
+      </div>
+      <div class="slide-body" style="justify-content: center; text-align: center; gap: 24px;">
+        <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--accent-green);">Questions & Discussion</h2>
+        <p style="font-size: 1.15rem; color: var(--text-muted); max-width: 750px; margin: 0 auto; line-height: 1.6;">
+          Thank you respected Chairman, Principal, Director, Supervisor, and Panel Evaluators for your time and guidance.
+        </p>
+
+        <div class="card" style="max-width: 650px; margin: 10px auto; text-align: center; background: rgba(99, 102, 241, 0.1);">
+          <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);">TEAMSYNC COLLABORATION SYSTEM</div>
+          <div style="font-size: 0.95rem; color: var(--text-muted); margin-top: 6px;">
+            Candidate: <strong>VIKRAM M S</strong> (Reg No: 25205096)<br>
+            Under the guidance of <strong>Dr. K. ANURADHA</strong>, Professor & Director, Dept. of MCA<br>
+            Rathinam Technical Campus, Coimbatore
+          </div>
+        </div>
+
+        <div style="font-size: 1.05rem; font-weight: 600; color: var(--primary-light);">
+          Now open for Viva-Voce Evaluation, Code Inspection, and Live Demonstration
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TeamSync • Viva-Voce</span>
+        <span>Slide 17 of 17</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Speaker Notes Drawer -->
+  <div class="speaker-notes-drawer" id="speakerNotesDrawer">
+    <div class="speaker-notes-title">🎙️ Speaker Presentation Note (Press 'N' to toggle)</div>
+    <div class="speaker-notes-content" id="speakerNotesContent"></div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 17;
+
+    function updateSlide() {
+      document.querySelectorAll('.slide').forEach((slide, index) => {
+        slide.classList.toggle('active', (index + 1) === currentSlide);
+      });
+
+      document.getElementById('slideDropdown').value = currentSlide;
+
+      const activeSlide = document.getElementById(`slide-${currentSlide}`);
+      const note = activeSlide.getAttribute('data-note') || "No speaker notes for this slide.";
+      document.getElementById('speakerNotesContent').innerText = note;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function jumpToSlide(index) {
+      if (index >= 1 && index <= totalSlides) {
+        currentSlide = index;
+        updateSlide();
+      }
+    }
+
+    function toggleSpeakerNotes() {
+      const drawer = document.getElementById('speakerNotesDrawer');
+      drawer.classList.toggle('open');
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      body.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        jumpToSlide(1);
+      } else if (e.key === 'End') {
+        jumpToSlide(totalSlides);
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleSpeakerNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    });
+
+    // Initialize Notes
+    updateSlide();
+  </script>
+</body>
+</html>
