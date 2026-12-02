@@ -6,22 +6,18 @@ import {
   MessageSquare,
   Sparkles,
   Kanban,
-  Users,
   Search,
-  Send,
   Loader2,
   FolderKanban,
   ExternalLink,
 } from "lucide-react";
 import { useBoards } from "../context/BoardsContext";
-import { useAuth } from "../context/AuthContext";
 import { useSocket } from "../context/SocketContext";
 import { AUTH_BG } from "../assets/cdn.js";
 import TeamChat from "../components/TeamChat.jsx";
 
 export default function ChatPage() {
   const { boards = [], isLoading: boardsLoading } = useBoards() || {};
-  const { user } = useAuth() || {};
   const { isConnected } = useSocket() || {};
 
   const [selectedBoardId, setSelectedBoardId] = useState("");

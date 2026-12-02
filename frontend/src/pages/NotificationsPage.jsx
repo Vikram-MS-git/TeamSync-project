@@ -1,18 +1,15 @@
 // frontend/src/pages/NotificationsPage.jsx
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Bell,
   Sparkles,
-  Check,
   CheckCheck,
   Clock,
   AlertTriangle,
   Mail,
-  FolderKanban,
   ExternalLink,
-  Filter,
 } from "lucide-react";
 import { useNotifications, useNotificationsActions } from "../context/NotificationsContext";
 import { useInvitations, useInvitationsActions } from "../context/InvitationsContext";

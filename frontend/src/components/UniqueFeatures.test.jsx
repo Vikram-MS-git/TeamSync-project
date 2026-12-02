@@ -1,6 +1,6 @@
 // frontend/src/components/UniqueFeatures.test.jsx
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import AISprintCopilotModal from "./AISprintCopilotModal.jsx";
 import StandupReportModal from "./StandupReportModal.jsx";
 import TaskFocusModal from "./TaskFocusModal.jsx";

@@ -1,7 +1,6 @@
 // frontend/src/components/TimelineGanttView.jsx
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Clock, CheckCircle2, AlertTriangle, Layers, User } from "lucide-react";
 import UserAvatar from "./UserAvatar.jsx";
 
 const SPRINT_DAYS = Array.from({ length: 14 }, (_, i) => `D${i + 1}`);
@@ -25,7 +24,7 @@ function getTaskDuration(task, index) {
   return { startDay, endDay, isDone, isInProgress };
 }
 
-export default function TimelineGanttView({ tasks = [], board, onOpenTask, members = [] }) {
+export default function TimelineGanttView({ tasks = [], onOpenTask, members = [] }) {
   const [filter, setFilter] = useState("all"); // "all" | "inProgress" | "done"
 
   const filteredTasks = useMemo(() => {

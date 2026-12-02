@@ -1,6 +1,6 @@
 // frontend/src/components/TaskFocusModal.jsx
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Play,
   Pause,
@@ -11,10 +11,6 @@ import {
   Circle,
   X,
   Target,
-  Sparkles,
-  Clock,
-  Coffee,
-  Check,
 } from "lucide-react";
 import { useSocket } from "../context/SocketContext";
 import { useAuth } from "../context/AuthContext";

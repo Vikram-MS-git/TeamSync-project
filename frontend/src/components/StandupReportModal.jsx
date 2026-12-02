@@ -8,15 +8,11 @@ import {
   Send,
   Download,
   X,
-  Share2,
-  Calendar,
-  Layers,
-  Sparkles,
 } from "lucide-react";
 import { useSocket } from "../context/SocketContext";
 import { useToast } from "../context/ToastContext";
 
-export default function StandupReportModal({ isOpen, onClose, board, tasks = [], members = [] }) {
+export default function StandupReportModal({ isOpen, onClose, board, tasks = [] }) {
   const [format, setFormat] = useState("markdown"); // "markdown" | "email" | "retro"
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);

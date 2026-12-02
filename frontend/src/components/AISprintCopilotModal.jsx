@@ -1,20 +1,15 @@
 // frontend/src/components/AISprintCopilotModal.jsx
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Sparkles,
-  Bot,
   ListPlus,
   Activity,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowRight,
   TrendingUp,
   FileCheck,
   Plus,
   Check,
   X,
-  Layers,
 } from "lucide-react";
 import { useTasksActions } from "../context/TasksContext";
 import { useToast } from "../context/ToastContext";
@@ -27,7 +22,7 @@ const SAMPLE_PROMPTS = [
   "Export Board Analytics to PDF & CSV Reporting",
 ];
 
-export default function AISprintCopilotModal({ isOpen, onClose, board, tasks = [], members = [] }) {
+export default function AISprintCopilotModal({ isOpen, onClose, board, tasks = [] }) {
   const [activeTab, setActiveTab] = useState("breakdown"); // "breakdown" | "diagnostics" | "acceptance"
   const [featureInput, setFeatureInput] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);

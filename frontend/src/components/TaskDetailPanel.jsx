@@ -34,8 +34,19 @@ function TaskDetailPanel({ taskId, onClose, isOwner, currentUserId, members = []
   const [recommendations, setRecommendations] = useState([]);
   const fileInputRef = useRef(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [now] = useState(() => Date.now());
 
   const task = tasks.find((t) => t.id === taskId);
+
+  useEffect(() => {
+    if (!task?.boardId) return;
+    fetchSmartAssignment(task.boardId)
+      .then((recs) => {
+        if (Array.isArray(recs)) setRecommendations(recs);
+      })
+      .catch(() => setRecommendations([]));
+  }, [task?.boardId]);
+
   if (!task) return null;
 
   async function handleFileChange(e) {
@@ -64,15 +75,6 @@ function TaskDetailPanel({ taskId, onClose, isOwner, currentUserId, members = []
     }
   }
 
-  useEffect(() => {
-    if (!task?.boardId) return;
-    fetchSmartAssignment(task.boardId)
-      .then((recs) => {
-        if (Array.isArray(recs)) setRecommendations(recs);
-      })
-      .catch(() => setRecommendations([]));
-  }, [task?.boardId]);
-
   const board = boards.find((b) => b.id === task.boardId);
   const columns = getColumns(board);
   const currentColumn = columns.find((c) => c.id === task.columnId);
@@ -90,7 +92,6 @@ function TaskDetailPanel({ taskId, onClose, isOwner, currentUserId, members = []
       d = new Date(task.dueDate);
     }
     if (d && !isNaN(d.getTime())) {
-      const now = Date.now();
       if (d.getTime() < now) urgency = "overdue";
       else if (d.getTime() - now <= 24 * 3600 * 1000) urgency = "upcoming";
     }

@@ -10,7 +10,6 @@ import {
   TrendingUp,
   Layers,
   ArrowRight,
-  Calendar,
   Sparkles,
 } from "lucide-react";
 import { useTasks } from "../context/TasksContext";
@@ -23,11 +22,9 @@ import { fetchActivity } from "../api/activity.js";
 import { columnTitle } from "../utils/columns";
 import { AUTH_BG } from "../assets/cdn.js";
 import WorkloadAnalyticsChart from "../components/WorkloadAnalyticsChart.jsx";
-import UserAvatar from "../components/UserAvatar.jsx";
 import "../styles/dashboardV2.css";
 
 const STATUSES = ["To Do", "Doing", "Done"];
-const MotionLink = motion.create(Link);
 
 function getTimeGreeting() {
   const hour = new Date().getHours();
@@ -94,6 +91,7 @@ function DashboardPage() {
   const { user } = useAuth() || {};
   const { activity, isLoading: activityLoading, error: activityError } = useActivity();
   const [isGeneratingDemo, setIsGeneratingDemo] = useState(false);
+  const [now] = useState(() => Date.now());
   const showToast = useToast();
   const navigate = useNavigate();
 
@@ -126,7 +124,6 @@ function DashboardPage() {
   const myTasks = tasks.filter((t) => t.assigneeId === user?.id);
 
   // Parse real deadlines and overdue tasks
-  const now = Date.now();
   const overdueTasksList = [];
   const upcomingDeadlinesList = [];
 

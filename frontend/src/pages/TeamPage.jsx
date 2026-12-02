@@ -2,17 +2,11 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Users,
   Search,
   UserPlus,
-  Shield,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
   Sparkles,
   ChevronDown,
   X,
-  Mail,
 } from "lucide-react";
 import { useBoards } from "../context/BoardsContext";
 import { useAuth } from "../context/AuthContext";
@@ -398,7 +392,6 @@ function TeamPage() {
               const mTasks = boardTasks.filter((t) => t.assigneeId === member.id || t.assignee === member.name);
               const completedCount = mTasks.filter((t) => columnTitle(board, t.columnId) === "Done").length;
               const pendingCount = Math.max(0, taskCount - completedCount);
-              const onTrackPct = taskCount ? Math.round(((taskCount - overdueCount) / taskCount) * 100) : 100;
 
               // Workload Badge
               let workloadLabel = "Available";

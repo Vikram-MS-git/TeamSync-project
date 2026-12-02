@@ -1,6 +1,6 @@
 // frontend/src/components/WorkloadAnalyticsChart.jsx
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import UserAvatar from "./UserAvatar.jsx";
 import { fetchBoardAnalytics, fetchWorkspaceAnalytics } from "../api/analytics.js";
 

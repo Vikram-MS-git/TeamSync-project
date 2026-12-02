@@ -127,7 +127,6 @@ export async function getBoardAnalytics(boardId, userId) {
   const tasks = await Task.find({ boardId: board._id }).lean();
   const memberIds = [board.owner.toString(), ...board.members.map((m) => m.toString())];
   const users = await userRepository.findByIds(memberIds);
-  const userMap = new Map(users.map((u) => [u._id.toString(), u]));
 
   const doneColIdSet = new Set(
     (board.columns || [])

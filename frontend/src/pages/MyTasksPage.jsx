@@ -1,15 +1,11 @@
 // frontend/src/pages/MyTasksPage.jsx
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
-  CheckSquare,
   Search,
-  Filter,
   ArrowUpDown,
   Calendar,
-  AlertTriangle,
-  Clock,
   CheckCircle2,
   FolderKanban,
   Paperclip,
@@ -42,7 +38,8 @@ function parseTaskUrgency(dueDate, isDone) {
 }
 
 function MyTasksPage() {
-  const tasks = useTasks() || [];
+  const rawTasks = useTasks();
+  const tasks = useMemo(() => rawTasks || [], [rawTasks]);
   const { boards = [] } = useBoards() || {};
   const { user } = useAuth() || {};
   const { moveTask } = useTasksActions() || {};

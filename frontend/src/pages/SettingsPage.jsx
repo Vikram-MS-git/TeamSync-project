@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
   User,
-  Mail,
   Camera,
   Trash2,
   Moon,

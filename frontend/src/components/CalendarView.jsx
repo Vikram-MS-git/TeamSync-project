@@ -1,7 +1,7 @@
 // frontend/src/components/CalendarView.jsx
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from "lucide-react";
 import UserAvatar from "./UserAvatar.jsx";
 import { useTasksActions } from "../context/TasksContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
@@ -14,7 +14,7 @@ function parseTaskDate(dueDateStr) {
   return isNaN(d.getTime()) ? null : d;
 }
 
-export default function CalendarView({ tasks = [], board, onOpenTask, isOwner, currentUserId, members = [] }) {
+export default function CalendarView({ tasks = [], onOpenTask, isOwner, currentUserId, members = [] }) {
   const [currentDate, setCurrentDate] = useState(new Date());
   const { updateTask } = useTasksActions();
   const showToast = useToast();

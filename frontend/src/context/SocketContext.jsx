@@ -93,12 +93,13 @@ export function SocketProvider({ children }) {
       setPresenceByBoard((prev) => ({ ...prev, [boardId]: users }));
     });
 
+    const joinedBoards = joinedBoardsRef.current;
     return () => {
       socket.disconnect();
       socketRef.current = null;
       setSocketInstance(null);
       setIsConnected(false);
-      joinedBoardsRef.current.clear();
+      joinedBoards.clear();
     };
     // Reconnecting whenever the user changes (login/logout) is correct —
     // a stale socket authenticated as the previous user must not survive
@@ -138,7 +139,7 @@ export function SocketProvider({ children }) {
   return (
     <SocketContext.Provider
       value={{
-        socket: socketInstance || socketRef.current,
+        socket: socketInstance,
         isConnected,
         presenceByBoard,
         joinBoard,

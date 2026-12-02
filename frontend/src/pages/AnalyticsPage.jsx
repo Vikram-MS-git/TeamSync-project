@@ -1,18 +1,7 @@
 // frontend/src/pages/AnalyticsPage.jsx
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  BarChart3,
-  Sparkles,
-  Kanban,
-  Users,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  FolderKanban,
-  TrendingUp,
-} from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useBoards } from "../context/BoardsContext";
 import { useTasks } from "../context/TasksContext";
 import WorkloadAnalyticsChart from "../components/WorkloadAnalyticsChart.jsx";

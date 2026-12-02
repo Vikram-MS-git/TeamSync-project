@@ -28,6 +28,9 @@ export default function BoardReactions({ boardId }) {
           userName: data.userName || "Teammate",
           isSelf: data.userId === user?.id,
           offsetX: randomOffsetX,
+          targetY: -140 - Math.random() * 80,
+          rotateFrom: (Math.random() - 0.5) * 20,
+          rotateTo: (Math.random() - 0.5) * 40,
         },
       ]);
 
@@ -73,9 +76,9 @@ export default function BoardReactions({ boardId }) {
               initial={{ opacity: 0, y: 10, scale: 0.5, x: item.offsetX }}
               animate={{
                 opacity: [0, 1, 1, 0],
-                y: -140 - Math.random() * 80,
+                y: item.targetY,
                 scale: [0.5, 1.4, 1.2, 0.9],
-                rotate: [(Math.random() - 0.5) * 20, (Math.random() - 0.5) * 40],
+                rotate: [item.rotateFrom, item.rotateTo],
               }}
               exit={{ opacity: 0 }}
               transition={{ duration: 2.2, ease: "easeOut" }}

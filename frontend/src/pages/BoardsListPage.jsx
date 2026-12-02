@@ -1,17 +1,14 @@
 // frontend/src/pages/BoardsListPage.jsx
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   FolderKanban,
   Plus,
   Search,
-  Users,
   Settings as SettingsIcon,
   ArrowRight,
   Sparkles,
-  CheckCircle2,
-  Clock,
 } from "lucide-react";
 import { useBoards } from "../context/BoardsContext";
 import { useTasks } from "../context/TasksContext";
@@ -229,7 +226,7 @@ function BoardsListPage() {
       {!isLoading && !error && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 20 }}>
           {filteredBoards.map((board, i) => {
-            const { total, done, pending, pct, assignees } = getBoardStats(board);
+            const { total, pending, pct } = getBoardStats(board);
             const isOwner = board.ownerId === user?.id || String(board.owner) === String(user?.id);
             const gradient = GRADIENTS[i % GRADIENTS.length];
 
